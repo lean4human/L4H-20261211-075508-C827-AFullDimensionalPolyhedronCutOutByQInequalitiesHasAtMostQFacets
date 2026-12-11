@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-075508-C827-AFullDimensionalPolyhedronCutOutByQInequalitiesHasAtMostQFacets",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "written-result",
+      "reading": {
+        "en": {
+          "statement": "Let $E$ be a finite-dimensional real vector space (a real affine space with a chosen origin), $q\\in\\mathbb N$, and $\\varphi_1,\\dots,\\varphi_q:E\\to\\mathbb R$ real affine forms. Suppose $T=\\{x:\\varphi_i(x)\\ge0\\ \\forall i\\}$ is full-dimensional (its affine hull is $E$). A facet of $T$ is a nonempty face $T\\cap\\{\\varphi=0\\}$, with $\\varphi$ a real affine form that is $\\ge0$ on $T$, of affine dimension $\\dim T-1$. Then $T$ has at most $q$ facets (in particular finitely many).",
+          "title": "A full-dimensional polyhedron cut out by q inequalities has at most q facets",
+          "value": "It gives a simple upper bound on facets in terms of defining inequalities. It is used to show that a spectratope in complex coordinate space, defined by the entries of the matrix obtained from the diagonal matrix of a point by a fixed similarity, has few facets avoiding the identity.\n\nEach facet has a relative interior point where some defining inequality is active and nonzero, and its zero set then supports that facet. Distinct facets therefore need distinct forms, which bounds their number by the number of defining inequalities."
+        },
+        "zh": {
+          "statement": "设 $E$ 为有限维实向量空间(取定原点的实仿射空间),$q\\in\\mathbb N$,$\\varphi_1,\\dots,\\varphi_q:E\\to\\mathbb R$ 为实仿射形式。设 $T=\\{x:\\varphi_i(x)\\ge0\\ \\forall i\\}$ 为满维的(其仿射包为 $E$)。$T$ 的一个面(facet)是形如 $T\\cap\\{\\varphi=0\\}$ 的非空面,其中 $\\varphi$ 为在 $T$ 上 $\\ge0$ 的实仿射形式,且该面的仿射维数为 $\\dim T-1$。则 $T$ 至多有 $q$ 个面(特别地,面的个数有限)。",
+          "title": "由 q 个不等式定义的满维多面体至多有 q 个面",
+          "value": "它用定义不等式的个数给出面个数的简单上界,用于说明复坐标空间中由一个点的对角矩阵经固定相似变换所得矩阵的元素定义的谱多面体,其不含单位元的面很少。\n\n每个面的相对内点处,某个定义不等式处于紧状态且非零,其零集即支撑该面。因此不同的面需要不同的形式,面的个数以定义不等式的个数为界。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Haobo Ma",
+          "Wenlin Zhang"
+        ],
+        "locator": "Manuscript lines 200–201",
+        "path": "README.md",
+        "prior_credit": "Haobo Ma and Wenlin Zhang (this note); the argument is elementary standard convex geometry (Klee 1959).",
+        "revision": "04b0de1b2fba8552cdd344f3ab7e6b016032c5e0",
+        "sha256": "8ac203b26ea628e26468ede59d519e27d8607c0d0db3a1808d4ae2ed98310a5b"
+      },
+      "state": "preparing",
+      "target_digest": "eb67191cd2ebd3f78ca7837f541c3049eaf588873fe29251408096d4fff7e12b"
+    }
+  }
 }
