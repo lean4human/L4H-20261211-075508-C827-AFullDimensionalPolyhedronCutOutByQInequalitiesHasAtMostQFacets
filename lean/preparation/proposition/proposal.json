@@ -1,0 +1,76 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $E$ be a finite-dimensional real vector space (a real affine space with a chosen origin), $q\\in\\mathbb N$, and $\\varphi_1,\\dots,\\varphi_q:E\\to\\mathbb R$ real affine forms. Suppose $T=\\{x:\\varphi_i(x)\\ge0\\ \\forall i\\}$ is full-dimensional (its affine hull is $E$). A facet of $T$ is a nonempty face $T\\cap\\{\\varphi=0\\}$, with $\\varphi$ a real affine form that is $\\ge0$ on $T$, of affine dimension $\\dim T-1$. Then $T$ has at most $q$ facets (in particular finitely many).",
+      "id": "curated-target",
+      "lean_fragment": "import Mathlib\n\n/-- Relative facet of `T`: a nonempty exposed face `T ∩ {φ = 0}` (with the real affine\nform `φ ≥ 0` on `T`) whose affine dimension is one less than that of `T`. -/\ndef IsRelFacet {V : Type*} [AddCommGroup V] [Module ℝ V] (T F : Set V) : Prop :=\n  F.Nonempty ∧ ∃ φ : V →ᵃ[ℝ] ℝ, (∀ x ∈ T, 0 ≤ φ x) ∧ F = T ∩ {x | φ x = 0} ∧\n    Module.finrank ℝ (vectorSpan ℝ F) + 1 = Module.finrank ℝ (vectorSpan ℝ T)\n\n/-- Lemma 2 (Ma–Zhang): a full-dimensional polyhedron in a finite-dimensional real\naffine space, defined by `q` affine inequalities, has at most `q` facets. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (E : Type) [AddCommGroup E] [Module ℝ E] [FiniteDimensional ℝ E]\n    (q : ℕ) (φ : Fin q → E →ᵃ[ℝ] ℝ),\n    affineSpan ℝ {x : E | ∀ i, 0 ≤ φ i x} = ⊤ →\n      {F : Set E | IsRelFacet {x : E | ∀ i, 0 ≤ φ i x} F}.encard ≤ (q : ℕ∞)\n",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-04b0de1b2fba8552cdd344f3ab7e6b016032c5e0",
+  "reading": {
+    "en": {
+      "contribution": "Each facet has a relative interior point where some defining inequality is active and nonzero, and its zero set then supports that facet. Distinct facets therefore need distinct forms, which bounds their number by the number of defining inequalities.",
+      "credit": "Haobo Ma and Wenlin Zhang (this note); the argument is elementary standard convex geometry (Klee 1959).",
+      "motivation": "It gives a simple upper bound on facets in terms of defining inequalities. It is used to show that a spectratope in complex coordinate space, defined by the entries of the matrix obtained from the diagonal matrix of a point by a fixed similarity, has few facets avoiding the identity.",
+      "statement": "Let $E$ be a finite-dimensional real vector space (a real affine space with a chosen origin), $q\\in\\mathbb N$, and $\\varphi_1,\\dots,\\varphi_q:E\\to\\mathbb R$ real affine forms. Suppose $T=\\{x:\\varphi_i(x)\\ge0\\ \\forall i\\}$ is full-dimensional (its affine hull is $E$). A facet of $T$ is a nonempty face $T\\cap\\{\\varphi=0\\}$, with $\\varphi$ a real affine form that is $\\ge0$ on $T$, of affine dimension $\\dim T-1$. Then $T$ has at most $q$ facets (in particular finitely many).",
+      "title": "A full-dimensional polyhedron cut out by q inequalities has at most q facets"
+    },
+    "zh": {
+      "contribution": "每个面的相对内点处,某个定义不等式处于紧状态且非零,其零集即支撑该面。因此不同的面需要不同的形式,面的个数以定义不等式的个数为界。",
+      "credit": "Haobo Ma 与 Wenlin Zhang(本文);论证为初等的标准凸几何(Klee 1959)。",
+      "motivation": "它用定义不等式的个数给出面个数的简单上界,用于说明复坐标空间中由一个点的对角矩阵经固定相似变换所得矩阵的元素定义的谱多面体,其不含单位元的面很少。",
+      "statement": "设 $E$ 为有限维实向量空间(取定原点的实仿射空间),$q\\in\\mathbb N$,$\\varphi_1,\\dots,\\varphi_q:E\\to\\mathbb R$ 为实仿射形式。设 $T=\\{x:\\varphi_i(x)\\ge0\\ \\forall i\\}$ 为满维的(其仿射包为 $E$)。$T$ 的一个面(facet)是形如 $T\\cap\\{\\varphi=0\\}$ 的非空面,其中 $\\varphi$ 为在 $T$ 上 $\\ge0$ 的实仿射形式,且该面的仿射维数为 $\\dim T-1$。则 $T$ 至多有 $q$ 个面(特别地,面的个数有限)。",
+      "title": "由 q 个不等式定义的满维多面体至多有 q 个面"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-075508-C827-AFullDimensionalPolyhedronCutOutByQInequalitiesHasAtMostQFacets",
+  "review_scope": {
+    "boundary_cases": "$q=0$: $T=E$, which has no facets. $\\dim E=0$: no facets. Empty face excluded from facets (required for $\\dim E=1$).",
+    "correspondence": {
+      "conclusion": "The set of facets of $T$ has cardinality at most $q$ (in particular is finite).",
+      "correspondence": "Lemma 2 talks about a full-dimensional polyhedron in a real affine space cut out by q affine inequalities. The Lean model is a finite-dimensional real vector space E with forms φ : Fin q → E →ᵃ[ℝ] ℝ, T = {x | ∀ i, 0 ≤ φ i x} and affineSpan T = ⊤. Choosing an origin does not change any affine notion, so this is faithful. The conclusion `{F | IsRelFacet T F}.encard ≤ q` is exactly 'at most q facets', with facets taken as nonempty exposed faces of codimension one, which is the standard meaning. Boundary cases behave correctly: q=0 gives T=E with no facets, and dim E = 0 gives no facets. The statement is the true elementary lemma and is neither weakened nor strengthened.",
+      "definitions": "Facet of a full-dimensional polyhedron $T$: a nonempty face $T\\cap\\{\\varphi=0\\}$ exposed by a real affine form $\\varphi\\ge0$ on $T$, of affine dimension $\\dim T-1$. Full-dimensional: affine hull is the whole space.",
+      "hypotheses": "$T$ defined by the $q$ inequalities $\\varphi_i\\ge0$; $T$ full-dimensional.",
+      "reviewer": "site-review-dxIFFyPok2SwHgxWcq_DwjzZ7RK7N05u19rBPKAbiAc",
+      "scope": "Original curated target direct-c815b7b574b76dd5d708cd85 / written-result only. Source classification and authors retained. No formal proof or new authorship is asserted.",
+      "source_statement": "Let $E$ be a finite-dimensional real vector space (a real affine space with a chosen origin), $q\\in\\mathbb N$, and $\\varphi_1,\\dots,\\varphi_q:E\\to\\mathbb R$ real affine forms. Suppose $T=\\{x:\\varphi_i(x)\\ge0\\ \\forall i\\}$ is full-dimensional (its affine hull is $E$). A facet of $T$ is a nonempty face $T\\cap\\{\\varphi=0\\}$, with $\\varphi$ a real affine form that is $\\ge0$ on $T$, of affine dimension $\\dim T-1$. Then $T$ has at most $q$ facets (in particular finitely many)."
+    },
+    "dependencies": "Elementary convex geometry (supporting hyperplanes, faces); Klee (1959).",
+    "domains": "$E$ a finite-dimensional real vector space (a real affine space with a chosen origin); $q\\in\\mathbb N$; affine forms $\\varphi_1,\\dots,\\varphi_q:E\\to\\mathbb R$.",
+    "nonvacuity": "E.g. the polygon $Q_m$ of the note with its $m+4$ supporting edge forms, or the cube $[0,1]^d$ with $2d$ inequalities.",
+    "preparer": "site-publication-04b0de1b2fba8552cdd344f3ab7e6b016032c5e0",
+    "reviewer": "site-review-dxIFFyPok2SwHgxWcq_DwjzZ7RK7N05u19rBPKAbiAc",
+    "source_sha256": "8ac203b26ea628e26468ede59d519e27d8607c0d0db3a1808d4ae2ed98310a5b",
+    "target_digest": "eb67191cd2ebd3f78ca7837f541c3049eaf588873fe29251408096d4fff7e12b"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Haobo Ma",
+      "Wenlin Zhang"
+    ],
+    "locator": "Manuscript lines 200–201",
+    "path": "README.md",
+    "prior_credit": "Haobo Ma and Wenlin Zhang (this note); the argument is elementary standard convex geometry (Klee 1959).",
+    "revision": "04b0de1b2fba8552cdd344f3ab7e6b016032c5e0",
+    "sha256": "8ac203b26ea628e26468ede59d519e27d8607c0d0db3a1808d4ae2ed98310a5b"
+  },
+  "source_digest": "8ac203b26ea628e26468ede59d519e27d8607c0d0db3a1808d4ae2ed98310a5b",
+  "sources": {
+    "README.md": {
+      "sha256": "8ac203b26ea628e26468ede59d519e27d8607c0d0db3a1808d4ae2ed98310a5b"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/-- Relative facet of `T`: a nonempty exposed face `T ∩ {φ = 0}` (with the real affine\nform `φ ≥ 0` on `T`) whose affine dimension is one less than that of `T`. -/\ndef IsRelFacet {V : Type*} [AddCommGroup V] [Module ℝ V] (T F : Set V) : Prop :=\n  F.Nonempty ∧ ∃ φ : V →ᵃ[ℝ] ℝ, (∀ x ∈ T, 0 ≤ φ x) ∧ F = T ∩ {x | φ x = 0} ∧\n    Module.finrank ℝ (vectorSpan ℝ F) + 1 = Module.finrank ℝ (vectorSpan ℝ T)\n\n/-- Lemma 2 (Ma–Zhang): a full-dimensional polyhedron in a finite-dimensional real\naffine space, defined by `q` affine inequalities, has at most `q` facets. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (E : Type) [AddCommGroup E] [Module ℝ E] [FiniteDimensional ℝ E]\n    (q : ℕ) (φ : Fin q → E →ᵃ[ℝ] ℝ),\n    affineSpan ℝ {x : E | ∀ i, 0 ≤ φ i x} = ⊤ →\n      {F : Set E | IsRelFacet {x : E | ∀ i, 0 ≤ φ i x} F}.encard ≤ (q : ℕ∞)\n",
+    "state": "preparing",
+    "target_digest": "eb67191cd2ebd3f78ca7837f541c3049eaf588873fe29251408096d4fff7e12b"
+  },
+  "target_id": "proposition"
+}
